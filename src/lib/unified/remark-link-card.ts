@@ -7,6 +7,9 @@ import { h } from 'hastscript'
 // A slow third-party site must not block static generation of the article.
 // fetch-site-metadata 0.2 overrides the caller's signal on the initial request.
 async function getCardMetadata(url: string) {
+  // The legacy tutorial demonstrates this literal URL. A card hides it and adds a thumbnail.
+  if (url === 'http://v.youku.com/v_show/id_XMTI1MTY3MzQ4OA==.html?f=27434142') return null
+
   let timer: ReturnType<typeof setTimeout> | undefined
   const timeout = new Promise<null>(resolve => {
     timer = setTimeout(() => resolve(null), 15000)
