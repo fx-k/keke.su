@@ -56,3 +56,7 @@ public/images/*
 # Disposable SEO compiler input (authoritative AI records are in Redis)
 /src/generated/seo-build.js
 /src/generated/seo-build.js.tmp
+
+# Rebuilt from published article images before next build
+/public/post-images/
+/src/generated/post-images.js

@@ -7,6 +7,7 @@ const config = {
     includePaths: ['./src'],
   },
   images: {
+    minimumCacheTTL: 31 * 24 * 60 * 60,
     formats: ['image/avif', 'image/webp'],
     domains: ['oss.keke.su', 'out.fxit.top', 'favicon-ico.vercel.app'],
   },
@@ -35,6 +36,10 @@ const config = {
   },
   async headers() {
     return [
+      {
+        source: '/post-images/:digest([a-f0-9]{64}).:format(avif|webp)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
       {
         source: '/(.*)', // 应用于所有路径
         headers: [
