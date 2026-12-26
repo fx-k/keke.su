@@ -1,6 +1,7 @@
 {
   "name": "xiaojun.im",
   "version": "0.1.0",
+  "engines": { "node": "22.x" },
   "private": true,
   "scripts": {
     "predev": "node scripts/prepare-seo.mjs --offline",
