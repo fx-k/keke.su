@@ -4,6 +4,22 @@ import { Paragraph, Root } from 'mdast'
 import fetchSiteMetadata from 'fetch-site-metadata'
 import { h } from 'hastscript'
 
+// A slow third-party site must not block static generation of the article.
+// fetch-site-metadata 0.2 overrides the caller's signal on the initial request.
+async function getCardMetadata(url: string) {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<null>(resolve => {
+    timer = setTimeout(() => resolve(null), 15000)
+  })
+  try {
+    const metadata = await Promise.race([fetchSiteMetadata(url), timeout])
+    if (!metadata) console.warn('[link-card] timed out, keeping link:', new URL(url).hostname)
+    return metadata
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
 const remarkLinkCard: Plugin<[], Root> = () => {
   return async tree => {
     // 一个单独的 link 的 mdast 有什么特征？
@@ -21,9 +37,9 @@ const remarkLinkCard: Plugin<[], Root> = () => {
       ) {
         promises.push(async () => {
           const url = (children[0] as any).url
-          const metadata = await fetchSiteMetadata(url)
+          const metadata = await getCardMetadata(url)
 
-          if (metadata.title && metadata.description) {
+          if (metadata?.title && metadata.description) {
             const data = node.data || (node.data = {})
             const tagName = 'linkcard'
 
