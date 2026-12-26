@@ -7,6 +7,7 @@ const config = {
     includePaths: ['./src'],
   },
   images: {
+    minimumCacheTTL: 31 * 24 * 60 * 60,
     formats: ['image/avif', 'image/webp'],
     domains: ['oss.keke.su', 'out.fxit.top', 'favicon-ico.vercel.app'],
   },
